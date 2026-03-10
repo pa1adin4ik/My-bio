@@ -1,0 +1,596 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta http-equiv="X-UA-Compatible" content="IE=edge">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="description" content="Behruz - Frontend Developer. Modern, clean and interactive websites.">
+  <title>Behruz | Frontend Developer</title>
+  <link rel="icon" type="image/jpeg" href="assets/images/profile_photo.jpeg">
+
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&family=Manrope:wght@400;500;600;700&family=Space+Grotesk:wght@400;500;600;700&display=swap" rel="stylesheet">
+
+  <style>
+    :root {
+      --bg: #ffffff;
+      --text: #111317;
+      --muted: #5b6270;
+      --card: #ffffff;
+      --shadow: 0 12px 30px rgba(15, 23, 42, 0.08);
+      --border: rgba(17, 19, 23, 0.08);
+      --accent: #4f46e5;
+      --accent-soft: rgba(79, 70, 229, 0.12);
+    }
+
+    * {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+    }
+
+    html {
+      scroll-behavior: smooth;
+    }
+
+    body {
+      font-family: "Inter", "Manrope", "Space Grotesk", -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
+      color: var(--text);
+      background: var(--bg);
+      line-height: 1.6;
+      letter-spacing: -0.01em;
+    }
+
+    img {
+      max-width: 100%;
+      display: block;
+    }
+
+    a {
+      text-decoration: none;
+      color: inherit;
+    }
+
+    .page {
+      position: relative;
+      overflow: hidden;
+    }
+
+    .bg-glow {
+      position: absolute;
+      inset: 0;
+      pointer-events: none;
+      z-index: 0;
+    }
+
+    .bg-glow::before,
+    .bg-glow::after {
+      content: "";
+      position: absolute;
+      width: 520px;
+      height: 520px;
+      border-radius: 50%;
+      background: radial-gradient(circle at center, rgba(79, 70, 229, 0.16), transparent 65%);
+      filter: blur(10px);
+    }
+
+    .bg-glow::before {
+      top: -180px;
+      right: -120px;
+    }
+
+    .bg-glow::after {
+      bottom: -220px;
+      left: -140px;
+    }
+
+    .container {
+      width: min(1100px, 92%);
+      margin: 0 auto;
+      position: relative;
+      z-index: 1;
+    }
+
+    .section {
+      padding: 96px 0;
+    }
+
+    .eyebrow {
+      font-size: 0.85rem;
+      text-transform: uppercase;
+      letter-spacing: 0.25em;
+      color: var(--muted);
+      margin-bottom: 16px;
+    }
+
+    .headline {
+      font-family: "Space Grotesk", "Inter", sans-serif;
+      font-size: clamp(2.6rem, 6vw, 4.2rem);
+      line-height: 1.05;
+      letter-spacing: -0.03em;
+      margin-bottom: 18px;
+    }
+
+    .subtitle {
+      font-size: clamp(1.05rem, 2.2vw, 1.3rem);
+      color: var(--muted);
+      max-width: 560px;
+    }
+
+    .button {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 10px;
+      padding: 14px 26px;
+      border-radius: 999px;
+      background: var(--text);
+      color: #fff;
+      font-weight: 600;
+      border: 1px solid var(--text);
+      box-shadow: var(--shadow);
+      transition: transform 0.3s ease, box-shadow 0.3s ease, background 0.3s ease;
+    }
+
+    .button:hover {
+      transform: translateY(-2px);
+      box-shadow: 0 18px 34px rgba(15, 23, 42, 0.14);
+      background: #1b1f27;
+    }
+
+    .button.secondary {
+      background: transparent;
+      color: var(--text);
+      border: 1px solid var(--border);
+      box-shadow: none;
+    }
+
+    .button.secondary:hover {
+      background: var(--accent-soft);
+      border-color: transparent;
+    }
+
+    .hero {
+      display: grid;
+      gap: 48px;
+      grid-template-columns: repeat(auto-fit, minmax(260px, 1fr));
+      align-items: center;
+      padding-top: 120px;
+    }
+
+    .hero-card {
+      background: var(--card);
+      border: 1px solid var(--border);
+      border-radius: 28px;
+      padding: 32px;
+      box-shadow: var(--shadow);
+      display: grid;
+      gap: 24px;
+    }
+
+    .profile-row {
+      display: flex;
+      align-items: center;
+      gap: 16px;
+    }
+
+    .profile-photo {
+      width: 96px;
+      height: 96px;
+      border-radius: 50%;
+      object-fit: cover;
+      border: 4px solid #fff;
+      box-shadow: var(--shadow);
+    }
+
+    .profile-name {
+      font-size: 1.1rem;
+      font-weight: 600;
+    }
+
+    .profile-role {
+      color: var(--muted);
+      font-size: 0.95rem;
+    }
+
+    .hero-card .stat {
+      display: grid;
+      gap: 4px;
+      font-size: 0.95rem;
+      color: var(--muted);
+    }
+
+    .hero-card .stat strong {
+      color: var(--text);
+      font-size: 1.15rem;
+    }
+
+    .grid {
+      display: grid;
+      gap: 28px;
+    }
+
+    .projects-grid {
+      grid-template-columns: repeat(auto-fit, minmax(240px, 1fr));
+    }
+
+    .project-card {
+      background: var(--card);
+      border: 1px solid var(--border);
+      border-radius: 24px;
+      overflow: hidden;
+      box-shadow: var(--shadow);
+      display: grid;
+      min-height: 100%;
+      transition: transform 0.3s ease, box-shadow 0.3s ease;
+    }
+
+    .project-card:hover {
+      transform: translateY(-6px);
+      box-shadow: 0 18px 34px rgba(15, 23, 42, 0.12);
+    }
+
+    .project-image {
+      position: relative;
+      height: 180px;
+      background: #0f172a;
+      overflow: hidden;
+    }
+
+    .project-image img {
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+      filter: saturate(1.05) contrast(1.05);
+    }
+
+    .project-image::after {
+      content: "";
+      position: absolute;
+      inset: 0;
+      background: linear-gradient(180deg, rgba(15, 23, 42, 0.1), rgba(15, 23, 42, 0.55));
+    }
+
+    .project-label {
+      position: absolute;
+      left: 16px;
+      bottom: 14px;
+      z-index: 1;
+      font-size: 0.8rem;
+      letter-spacing: 0.2em;
+      text-transform: uppercase;
+      color: rgba(255, 255, 255, 0.9);
+    }
+
+    .project-body {
+      padding: 22px 22px 26px;
+      display: grid;
+      gap: 14px;
+    }
+
+    .project-body h3 {
+      font-size: 1.05rem;
+    }
+
+    .project-body p {
+      color: var(--muted);
+      font-size: 0.95rem;
+    }
+
+    .tags {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 8px;
+    }
+
+    .tag {
+      padding: 6px 12px;
+      border-radius: 999px;
+      background: rgba(15, 23, 42, 0.05);
+      font-size: 0.78rem;
+      color: var(--muted);
+    }
+
+    .skills-grid {
+      grid-template-columns: repeat(auto-fit, minmax(160px, 1fr));
+    }
+
+    .skill-card {
+      padding: 18px 20px;
+      border-radius: 18px;
+      border: 1px solid var(--border);
+      background: var(--card);
+      box-shadow: var(--shadow);
+      text-align: center;
+      font-weight: 600;
+      transition: transform 0.3s ease, box-shadow 0.3s ease;
+    }
+
+    .skill-card:hover {
+      transform: translateY(-4px);
+      box-shadow: 0 16px 30px rgba(15, 23, 42, 0.12);
+    }
+
+    .about {
+      display: grid;
+      gap: 24px;
+      grid-template-columns: repeat(auto-fit, minmax(260px, 1fr));
+      align-items: center;
+    }
+
+    .about-card {
+      border-radius: 26px;
+      background: linear-gradient(135deg, rgba(79, 70, 229, 0.12), rgba(17, 19, 23, 0.02));
+      padding: 28px;
+      border: 1px solid var(--border);
+      box-shadow: var(--shadow);
+    }
+
+    .contact-grid {
+      display: grid;
+      gap: 24px;
+      grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
+    }
+
+    .contact-card {
+      padding: 20px 22px;
+      border-radius: 18px;
+      border: 1px solid var(--border);
+      background: var(--card);
+      box-shadow: var(--shadow);
+      display: grid;
+      gap: 8px;
+    }
+
+    .contact-card span {
+      color: var(--muted);
+      font-size: 0.9rem;
+    }
+
+    .contact-link {
+      color: var(--text);
+      font-weight: 600;
+      transition: color 0.3s ease;
+    }
+
+    .contact-link:hover {
+      color: var(--accent);
+    }
+
+    .footer {
+      padding: 40px 0 60px;
+      text-align: center;
+      color: var(--muted);
+      font-size: 0.85rem;
+    }
+
+    .reveal {
+      opacity: 0;
+      transform: translateY(20px);
+      transition: opacity 0.6s ease, transform 0.6s ease;
+    }
+
+    .reveal.in-view {
+      opacity: 1;
+      transform: translateY(0);
+    }
+
+    @media (max-width: 720px) {
+      .section {
+        padding: 72px 0;
+      }
+
+      .hero {
+        padding-top: 92px;
+      }
+
+      .hero-card {
+        padding: 24px;
+      }
+
+      .project-image {
+        height: 150px;
+      }
+
+      .button {
+        width: 100%;
+      }
+
+      .profile-row {
+        flex-direction: column;
+        align-items: flex-start;
+      }
+    }
+  </style>
+</head>
+<body>
+  <div class="page">
+    <div class="bg-glow" aria-hidden="true"></div>
+
+    <main class="container">
+      <section class="hero section">
+        <div>
+          <p class="eyebrow">Frontend Developer</p>
+          <h1 class="headline">Behruz<br>Frontend Developer</h1>
+          <p class="subtitle">I build modern websites with clean UI, responsive design and interactive elements.</p>
+          <div style="margin-top: 28px; display: flex; gap: 14px; flex-wrap: wrap;">
+            <a class="button" href="#projects">View My Work</a>
+            <a class="button secondary" href="#contact">Contact Me</a>
+          </div>
+        </div>
+        <div class="hero-card reveal">
+          <div class="profile-row">
+            <img class="profile-photo" src="assets/images/profile_photo.jpeg" alt="Behruz profile photo">
+            <div>
+              <div class="profile-name">Behruz</div>
+              <div class="profile-role">Frontend Developer</div>
+            </div>
+          </div>
+          <div class="stat">
+            <span>Age</span>
+            <strong>16</strong>
+          </div>
+          <div class="stat">
+            <span>Focus</span>
+            <strong>Modern, clean and interactive websites</strong>
+          </div>
+          <div class="stat">
+            <span>Experience</span>
+            <strong>Growing fast with every project</strong>
+          </div>
+        </div>
+      </section>
+
+      <section id="projects" class="section">
+        <p class="eyebrow">Projects</p>
+        <h2 class="headline" style="font-size: clamp(2rem, 4.4vw, 3rem);">Selected Work</h2>
+        <p class="subtitle">A glimpse into the clean, modern and interactive experiences I build.</p>
+
+        <div class="grid projects-grid" style="margin-top: 36px;">
+          <article class="project-card reveal">
+            <div class="project-image">
+              <img src="assets/images/gaming_web.png" alt="WebGL 3D Landing Page preview">
+              <span class="project-label">WebGL 3D</span>
+            </div>
+            <div class="project-body">
+              <h3>WebGL 3D Landing Page</h3>
+              <p>Interactive website featuring a 3D model with smooth transitions and motion.</p>
+              <div class="tags">
+                <span class="tag">Three.js</span>
+                <span class="tag">WebGL</span>
+              </div>
+              <a class="button secondary" href="https://github.com/pa1adin4ik/3d_gaming_wev.git">Live Demo</a>
+            </div>
+          </article>
+
+          <article class="project-card reveal">
+            <div class="project-image">
+              <img src="assets/images/neon_web.png" alt="Modern UI Website preview">
+              <span class="project-label">Modern UI</span>
+            </div>
+            <div class="project-body">
+              <h3>Modern UI Website</h3>
+              <p>Minimal website design with elegant typography and generous whitespace.</p>
+              <div class="tags">
+                <span class="tag">Typography</span>
+                <span class="tag">Layout</span>
+              </div>
+              <a class="button secondary" href="https://github.com/pa1adin4ik/neon-web-.git">Live Demo</a>
+            </div>
+          </article>
+
+          <article class="project-card reveal">
+            <div class="project-image">
+              <img src="assets/images/business_web.png" alt="Business Landing Page preview">
+              <span class="project-label">Business</span>
+            </div>
+            <div class="project-body">
+              <h3>Business Landing Page</h3>
+              <p>Clean company website emphasizing clarity, trust, and polished layout.</p>
+              <div class="tags">
+                <span class="tag">Startup</span>
+                <span class="tag">Minimal</span>
+              </div>
+              <a class="button secondary" href="https://github.com/pa1adin4ik/Bussines-web.git">Live Demo</a>
+            </div>
+          </article>
+
+          <article class="project-card reveal">
+            <div class="project-image">
+              <img src="assets/images/restaran_web.png" alt="Restaurant Website preview">
+              <span class="project-label">Restaurant</span>
+            </div>
+            <div class="project-body">
+              <h3>Restaurant Website</h3>
+              <p>Modern responsive restaurant landing page with strong visuals and clear CTA.</p>
+              <div class="tags">
+                <span class="tag">Responsive</span>
+                <span class="tag">UI</span>
+              </div>
+              <a class="button secondary" href="https://github.com/pa1adin4ik/restaurant-web.git">Live Demo</a>
+            </div>
+          </article>
+        </div>
+      </section>
+
+      <section class="section">
+        <p class="eyebrow">Skills</p>
+        <h2 class="headline" style="font-size: clamp(2rem, 4.4vw, 3rem);">Core Skills</h2>
+        <p class="subtitle">Tools and strengths I use to build premium web experiences.</p>
+
+        <div class="grid skills-grid" style="margin-top: 36px;">
+          <div class="skill-card reveal">HTML</div>
+          <div class="skill-card reveal">CSS</div>
+          <div class="skill-card reveal">JavaScript</div>
+          <div class="skill-card reveal">Three.js</div>
+          <div class="skill-card reveal">Responsive Design</div>
+          <div class="skill-card reveal">Modern UI</div>
+        </div>
+      </section>
+
+      <section class="section">
+        <p class="eyebrow">About</p>
+        <div class="about">
+          <div>
+            <h2 class="headline" style="font-size: clamp(2rem, 4.4vw, 3rem);">Passionate About Clean, Modern Interfaces</h2>
+            <p class="subtitle">I am a young frontend developer focused on building modern, fast and visually appealing websites. I enjoy creating clean interfaces and interactive web experiences.</p>
+          </div>
+          <div class="about-card reveal">
+            <p style="font-size: 1.02rem; color: var(--text);">Focused on pixel-perfect execution, smooth interactions, and responsive layouts that feel premium on every device.</p>
+            <div style="margin-top: 18px; display: flex; gap: 10px; flex-wrap: wrap;">
+              <span class="tag">Clean UI</span>
+              <span class="tag">Animations</span>
+              <span class="tag">Performance</span>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <section id="contact" class="section">
+        <p class="eyebrow">Contact</p>
+        <h2 class="headline" style="font-size: clamp(2rem, 4.4vw, 3rem);">Let’s Build Something Great</h2>
+        <p class="subtitle">Reach out for collaborations, freelance work, or to talk about modern web design.</p>
+
+        <div class="contact-grid" style="margin-top: 32px;">
+          <div class="contact-card reveal">
+            <span>Telegram</span>
+            <a class="contact-link" href="https://t.me/pa1adin4ik" target="_blank" rel="noopener">@pa1adin4ik</a>
+          </div>
+          <div class="contact-card reveal">
+            <span>Instagram</span>
+            <a class="contact-link" href="https://www.instagram.com/pa1adin4ick?igsh=MTk3cGpwc2lnYXN3ag==" target="_blank" rel="noopener">@pa1adin4ick</a>
+          </div>
+          <div class="contact-card reveal">
+            <span>Email</span>
+            <a class="contact-link" href="mailto:behruzmarupov004@gmail.com">behruzmarupov004@gmail.com</a>
+          </div>
+        </div>
+
+        <div style="margin-top: 28px;">
+          <a class="button" href="mailto:behruzmarupov004@gmail.com">Contact Me</a>
+        </div>
+      </section>
+    </main>
+
+    <footer class="footer">
+      © 2026 Behruz. All rights reserved.
+    </footer>
+  </div>
+
+  <script>
+    const observer = new IntersectionObserver(
+      (entries) => {
+        entries.forEach((entry) => {
+          if (entry.isIntersecting) {
+            entry.target.classList.add("in-view");
+          }
+        });
+      },
+      { threshold: 0.2 }
+    );
+
+    document.querySelectorAll(".reveal").forEach((el) => observer.observe(el));
+  </script>
+</body>
+</html>
